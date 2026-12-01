@@ -3,7 +3,7 @@
 <h1 align="center">Octo</h1>
 <p align="center"><b>Every link opens in the right Chrome profile.</b><br>A tiny Mac menu-bar app for people who live in several Google Chrome profiles.</p>
 
-<p align="center"><img src="docs/images/note.png" width="360" alt="A note sliding in: Claude link opened in Studio, rule elevenlabs.io"></p>
+<p align="center"><a href="docs/demo.mp4"><img src="docs/demo.gif" width="760" alt="Octo demo: a team-chat link and an MCP connector sign-in both open in the Studio profile, a new site asks once, ⌥⌘P switches profiles, and a tab in the wrong profile moves with one click"></a><br><sub>44-second demo with sample profiles · <a href="docs/demo.mp4">watch the MP4</a></sub></p>
 
 ## Why
 
@@ -61,7 +61,7 @@ git clone https://github.com/Nucliyus/octo.git && cd octo
 ./share.sh                # universal build plus dist/Octo-<version>.dmg and .zip
 ```
 
-Plain `swiftc`, no Xcode project and no dependencies. `tools/make_icon.swift` draws the icon; `Octo.app/Contents/MacOS/Octo --snapshot <folder>` renders every screen with sample profiles (that's how the screenshots here were made).
+Plain `swiftc`, no Xcode project and no dependencies. `tools/make_icon.swift` draws the icon; `Octo.app/Contents/MacOS/Octo --snapshot <folder>` renders every screen with sample profiles (that's how the screenshots here were made), and `tools/make_demo.swift` turns `--demo-assets` renders into the demo video (instructions at the top of the file).
 
 ## Known limits
 

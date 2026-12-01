@@ -14,6 +14,11 @@ enum OctoApp {
     static func main() {
         let app = NSApplication.shared
         let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--demo-assets"), i + 1 < args.count {
+            app.setActivationPolicy(.prohibited)
+            Snapshot.demoAssets(args[i + 1])
+            exit(0)
+        }
         if let i = args.firstIndex(of: "--snapshot"), i + 1 < args.count {
             app.setActivationPolicy(.prohibited)
             Snapshot.run(args[i + 1])

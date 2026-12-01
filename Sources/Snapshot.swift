@@ -52,6 +52,54 @@ enum Snapshot {
         glyph(out.appendingPathComponent("menubar-glyph.png"))
     }
 
+    /// Extra pieces for the README demo video: notes at several progress points and the chooser before and
+    /// after a pick, with transparent corners. Sample names only.
+    static func demoAssets(_ folder: String) {
+        let out = URL(fileURLWithPath: folder)
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        run(folder)   // the regular screens, with sample settings
+        let notes: [(String, String, Int, String)] = [
+            ("chat", "Team chat link opened in", 0, "Rule: elevenlabs.io"),
+            ("ai", "AI app link opened in", 0, "Rule: elevenlabs.io"),
+            ("saved", "Team chat link opened in", 1, "Saved: producthunt.com opens here from now on"),
+        ]
+        for (name, headline, who, foot) in notes {
+            for (i, p) in [0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0].enumerated() {
+                let m = NoteModel(); m.progress = CGFloat(p)
+                saveClear(RoutedNote(headline: headline, profile: demo[who], footnote: foot, change: {}, model: m)
+                            .frame(width: 360).panelChrome(radius: 16), out.appendingPathComponent("note-\(name)-\(i).png"))
+            }
+        }
+        for sel in [0, 1] {
+            let m = PickModel(demo); m.selection = sel; m.remember = true
+            saveClear(ChooserView(model: m, site: "producthunt.com", source: "Team chat", title: "no rule yet. Which profile?", pick: { _ in }),
+                      out.appendingPathComponent("chooser-\(sel).png"))
+        }
+        let sm = PickModel(demo); sm.selection = 1
+        saveClear(SwitcherView(model: sm, windowTitles: ["Studio": "Voice library", "Work": "Quarterly plan", "Testing": "Bug tracker", "Channel": "Video analytics"],
+                               current: "Testing", pick: { _ in }), out.appendingPathComponent("switcher-clear.png"))
+        saveClear(NudgeNote(site: "elevenlabs.io", here: demo[2], hereLabel: "Testing", there: demo[0], move: {}, keep: {}, quiet: {})
+                    .frame(width: 360).panelChrome(radius: 16), out.appendingPathComponent("nudge-clear.png"))
+    }
+
+    static func saveClear<V: View>(_ view: V, _ url: URL) {
+        let host = NSHostingView(rootView: view.environment(\.colorScheme, .dark))
+        let size = host.fittingSize
+        let w = NSWindow(contentRect: NSRect(x: -6000, y: -6000, width: size.width, height: size.height),
+                         styleMask: [.borderless], backing: .buffered, defer: false)
+        w.isOpaque = false
+        w.backgroundColor = .clear
+        w.appearance = Theme.dark
+        w.contentView = host
+        w.orderFrontRegardless()
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.3))
+        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
+        host.cacheDisplay(in: host.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: url)
+        w.orderOut(nil)
+    }
+
     static func save<V: View>(_ view: V, _ url: URL) {
         let host = NSHostingView(rootView: view.padding(1).background(Color(hex: 0x30323A)).environment(\.colorScheme, .dark))
         let size = host.fittingSize
