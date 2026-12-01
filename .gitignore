@@ -1,0 +1,12 @@
+build/
+dist/
+.DS_Store
+# personal working notes, kept out of the public repo
+MEMORY.md
+UI-CHECKLIST.md
+HANDOVER*.md
+octo-options.png
+octo-frosted-compare.png
+octo-final.png
+docs/images/menu-header.png
+docs/images/menubar-glyph.png
